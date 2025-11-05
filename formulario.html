@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de contacto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Formulario de Contacto</h1>
+    <h2>Envíanos tu información</h2>
+  </header>
+
+  <main>
+    <section class="formulario">
+      <form method="POST" action="">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="correo">Correo electrónico:</label>
+        <input type="email" id="correo" name="correo" required>
+
+        <label for="mensaje">Mensaje o comentario:</label>
+        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+
+      <?php if (!empty($nombre) && !empty($correo) && !empty($mensaje)): ?>
+        <div class="resultado">
+          <h3>Información enviada correctamente ✅</h3>
+          <p><strong>Nombre:</strong> <?= $nombre ?></p>
+          <p><strong>Correo:</strong> <?= $correo ?></p>
+          <p><strong>Mensaje:</strong> <?= $mensaje ?></p>
+        </div>
+      <?php endif; ?>
+    </section>
+
+    <nav class="enlaces">
+      <a href="index.html">⬅ Volver al inicio</a>
+      <a href="galeria.html">⬅ Ir a galería</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>© 2025 Jesús Francisco Mendoza Sosa | Proyecto escolar</p>
+  </footer>
+</body>
+</html>
